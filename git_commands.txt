@@ -1,0 +1,30 @@
+git config --global user.name "Student"
+git config --global user.email "student@example.com"
+git init -b master
+git status
+git add .
+git commit -m "Initial version: cross-platform program (Linux and Windows)"
+git branch linux_only
+git branch windows_only
+git branch
+git checkout linux_only
+(remove #ifdef _WIN32 code from platform.h, loader.h, loader.c)
+git diff
+git commit -am "Remove Windows support"
+git checkout windows_only
+(remove Linux code)
+git commit -am "Remove Linux support"
+git diff --stat linux_only windows_only
+git diff linux_only windows_only
+git checkout linux_only
+git merge windows_only
+git status
+git diff
+git merge --abort
+git log
+git log --oneline --graph --all
+git log -p -1 windows_only
+git show HEAD
+git stash / git stash pop
+git checkout master
+git checkout master -- loader.c
